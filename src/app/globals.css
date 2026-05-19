@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap');
+
+:root {
+  --bg-sky-top: #dff3ff;
+  --bg-sky-bottom: #8cd3ff;
+  --accent-blue: #33a8ff;
+  --accent-deep: #136bb0;
+  --chick-yellow: #ffe066;
+  --chick-deep: #ffb703;
+  --chick-beak: #ff9100;
+  --chick-cheek: #ffb3c6;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  color: #073052;
+  background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bottom) 100%);
+  font-family: 'Gaegu', 'Gowun Dodum', 'Comic Sans MS', system-ui, sans-serif;
+}
+
+/* 둥근 모서리 카드 — 흰색 위에 푸른 점선 테두리 */
+.cute-card {
+  background: rgba(255, 255, 255, 0.9);
+  border: 3px dashed #5cbeff;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(51, 168, 255, 0.25);
+}
+
+/* 메인 버튼 — 노란 병아리 그라데이션 */
+.cute-btn {
+  background: linear-gradient(180deg, #ffe066 0%, #ffb703 100%);
+  color: #5b3a00;
+  border: 2px solid #ff9100;
+  border-radius: 18px;
+  font-weight: 700;
+  padding: 10px 18px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: 0 4px 0 #cc7a00;
+}
+.cute-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #cc7a00; }
+.cute-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 #cc7a00; }
+.cute-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: 0 4px 0 #cc7a00; }
+
+/* 칩 — 둥근 알약 */
+.cute-chip {
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: white;
+  border: 2px solid #5cbeff;
+  color: #136bb0;
+  font-weight: 700;
+  transition: all 0.15s ease;
+}
+.cute-chip:hover { background: #f0faff; }
+.cute-chip.active {
+  background: #ffb703;
+  color: #5b3a00;
+  border-color: #ff9100;
+  box-shadow: 0 4px 12px rgba(255, 183, 3, 0.55);
+}
+
+/* 마스코트 둥실둥실 애니메이션 */
+@keyframes bobFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.bob-float { animation: bobFloat 3s ease-in-out infinite; }
+
+/* 좌우 반전 마스코트도 동일 애니메이션 */
+.bob-float-flip { animation: bobFloat 3.4s ease-in-out infinite; transform-origin: center; }
+
+/* 둥실둥실 구름 배경 */
+@keyframes cloudDrift {
+  0%   { transform: translateX(-10%); }
+  100% { transform: translateX(10%); }
+}
+.cloud-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 10% 20%, #ffffff 0 28px, transparent 30px),
+    radial-gradient(circle at 80% 30%, #ffffff 0 36px, transparent 38px),
+    radial-gradient(circle at 30% 70%, #ffffff 0 30px, transparent 32px),
+    radial-gradient(circle at 90% 80%, #ffffff 0 24px, transparent 26px),
+    radial-gradient(circle at 55% 45%, #ffffff 0 20px, transparent 22px);
+  opacity: 0.55;
+  animation: cloudDrift 18s ease-in-out infinite alternate;
+}
