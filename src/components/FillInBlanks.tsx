@@ -15,7 +15,7 @@ export function FillInBlanks({ blanks }: { blanks: FillBlank[] }) {
 
   return (
     <div className="cute-card p-4">
-      <h3 className="text-xl font-bold mb-3 text-sky-800">📝 빈칸 뚫기 ({blanks.length}문제)</h3>
+      <h3 className="text-xl font-bold mb-3 text-amber-200">📝 빈칸 뚫기 ({blanks.length}문제)</h3>
       <ol className="space-y-3 list-decimal ml-5">
         {blanks.map((b, i) => {
           const userAns = answers[i] ?? '';
@@ -33,12 +33,12 @@ export function FillInBlanks({ blanks }: { blanks: FillBlank[] }) {
                     next[i] = e.target.value;
                     setAnswers(next);
                   }}
-                  className={`px-3 py-1 rounded-lg border-2 ${
+                  className={`px-3 py-1 rounded-lg border-2 text-violet-100 placeholder:text-violet-300/60 ${
                     isCorrect
-                      ? 'border-sky-500 bg-sky-50'
+                      ? 'border-emerald-400 bg-emerald-900/40'
                       : isWrong
-                      ? 'border-red-400 bg-red-50'
-                      : 'border-sky-300 bg-white'
+                      ? 'border-rose-400 bg-rose-900/40'
+                      : 'border-violet-300 bg-indigo-950/50'
                   }`}
                   placeholder="답 입력"
                 />
@@ -67,7 +67,7 @@ export function FillInBlanks({ blanks }: { blanks: FillBlank[] }) {
           다시 풀기
         </button>
         {graded && (
-          <span className="font-bold text-sky-800">
+          <span className="font-bold text-amber-200">
             점수: {correctCount} / {blanks.length}
           </span>
         )}

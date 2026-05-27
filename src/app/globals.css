@@ -5,14 +5,18 @@
 @import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&display=swap');
 
 :root {
-  --bg-sky-top: #dff3ff;
-  --bg-sky-bottom: #8cd3ff;
-  --accent-blue: #33a8ff;
-  --accent-deep: #136bb0;
-  --chick-yellow: #ffe066;
-  --chick-deep: #ffb703;
-  --chick-beak: #ff9100;
-  --chick-cheek: #ffb3c6;
+  --night-1: #07102e;
+  --night-2: #14225e;
+  --night-3: #2c2782;
+  --night-4: #4a2a8a;
+  --night-5: #76348a;
+  --night-fog: #5b4aa3;
+  --star-white: #fffbe6;
+  --moon-glow: #fff3b0;
+  --moon-yellow: #ffd966;
+  --lilac: #cdb4ff;
+  --lilac-soft: #e7dcff;
+  --pink-blush: #ff9ec7;
 }
 
 html, body {
@@ -24,78 +28,184 @@ body {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  color: #073052;
-  background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bottom) 100%);
+  color: #f0eaff;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(255, 217, 102, 0.18) 0%, transparent 60%),
+    radial-gradient(900px 600px at 110% 20%, rgba(208, 92, 138, 0.22) 0%, transparent 60%),
+    radial-gradient(1000px 700px at 0% 100%, rgba(91, 74, 163, 0.45) 0%, transparent 60%),
+    radial-gradient(900px 600px at 100% 110%, rgba(118, 52, 138, 0.4) 0%, transparent 60%),
+    linear-gradient(180deg,
+      var(--night-1) 0%,
+      var(--night-2) 30%,
+      var(--night-3) 55%,
+      var(--night-4) 80%,
+      var(--night-5) 100%);
+  background-attachment: fixed;
   font-family: 'Gaegu', 'Gowun Dodum', 'Comic Sans MS', system-ui, sans-serif;
 }
 
-/* 둥근 모서리 카드 — 흰색 위에 푸른 점선 테두리 */
+/* 카드 — 네이비 반투명 + 라일락 점선 + 별빛 글로우 */
 .cute-card {
-  background: rgba(255, 255, 255, 0.9);
-  border: 3px dashed #5cbeff;
+  background: linear-gradient(180deg, rgba(28, 24, 78, 0.78) 0%, rgba(46, 28, 92, 0.78) 100%);
+  border: 2px dashed #cdb4ff;
   border-radius: 24px;
-  box-shadow: 0 8px 24px rgba(51, 168, 255, 0.25);
+  box-shadow:
+    0 8px 28px rgba(8, 6, 40, 0.55),
+    inset 0 0 0 1px rgba(255, 251, 230, 0.08);
+  color: #f0eaff;
+  backdrop-filter: blur(4px);
 }
+.cute-card strong { color: #fff3b0; }
 
-/* 메인 버튼 — 노란 병아리 그라데이션 */
+/* 메인 버튼 — 달빛 노랑 → 라일락 */
 .cute-btn {
-  background: linear-gradient(180deg, #ffe066 0%, #ffb703 100%);
-  color: #5b3a00;
-  border: 2px solid #ff9100;
+  background: linear-gradient(180deg, #ffe27a 0%, #ffb86c 60%, #cdb4ff 100%);
+  color: #1a103b;
+  border: 2px solid #ffd966;
   border-radius: 18px;
   font-weight: 700;
   padding: 10px 18px;
   transition: transform 0.1s ease, box-shadow 0.1s ease;
-  box-shadow: 0 4px 0 #cc7a00;
+  box-shadow: 0 4px 0 #7c5a1f, 0 0 18px rgba(255, 217, 102, 0.45);
 }
-.cute-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #cc7a00; }
-.cute-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 #cc7a00; }
-.cute-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: 0 4px 0 #cc7a00; }
+.cute-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #7c5a1f, 0 0 24px rgba(255, 217, 102, 0.6); }
+.cute-btn:active { transform: translateY(1px); box-shadow: 0 2px 0 #7c5a1f, 0 0 14px rgba(255, 217, 102, 0.4); }
+.cute-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: 0 4px 0 #7c5a1f; }
 
-/* 칩 — 둥근 알약 */
+/* 칩 — 어두운 보라 + 라일락 보더 */
 .cute-chip {
   border-radius: 999px;
   padding: 8px 16px;
-  background: white;
-  border: 2px solid #5cbeff;
-  color: #136bb0;
+  background: rgba(20, 18, 60, 0.7);
+  border: 2px solid #cdb4ff;
+  color: #e7dcff;
   font-weight: 700;
   transition: all 0.15s ease;
 }
-.cute-chip:hover { background: #f0faff; }
+.cute-chip:hover { background: rgba(60, 40, 120, 0.8); }
 .cute-chip.active {
-  background: #ffb703;
-  color: #5b3a00;
-  border-color: #ff9100;
-  box-shadow: 0 4px 12px rgba(255, 183, 3, 0.55);
+  background: linear-gradient(135deg, #ffd966 0%, #ff9ec7 100%);
+  color: #1a103b;
+  border-color: #fff3b0;
+  box-shadow: 0 4px 14px rgba(255, 217, 102, 0.55);
 }
 
-/* 마스코트 둥실둥실 애니메이션 */
+/* 마스코트 둥실둥실 */
 @keyframes bobFloat {
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(-8px); }
 }
 .bob-float { animation: bobFloat 3s ease-in-out infinite; }
-
-/* 좌우 반전 마스코트도 동일 애니메이션 */
 .bob-float-flip { animation: bobFloat 3.4s ease-in-out infinite; transform-origin: center; }
 
-/* 둥실둥실 구름 배경 */
-@keyframes cloudDrift {
-  0%   { transform: translateX(-10%); }
-  100% { transform: translateX(10%); }
+/* 윤정한 사진 액자 — 달빛 노랑/라일락/핑크 보더 */
+.jeonghan-frame {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  padding: 6px;
+  background: linear-gradient(135deg, #ff9ec7 0%, #ffd966 50%, #cdb4ff 100%);
+  box-shadow: 0 0 28px rgba(255, 217, 102, 0.55);
+  flex-shrink: 0;
 }
-.cloud-bg {
+.jeonghan-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #1a103b;
+  display: block;
+}
+@media (min-width: 640px) {
+  .jeonghan-frame { width: 160px; height: 160px; }
+}
+
+/* 입력/업로드 영역도 어두운 톤으로 — 모든 라이트 input 영역에 적용 */
+.cute-card input,
+.cute-card textarea {
+  background: rgba(10, 8, 30, 0.6);
+  color: #f0eaff;
+  border: 1px solid #6e5bb6;
+  border-radius: 12px;
+}
+.cute-card input::placeholder,
+.cute-card textarea::placeholder { color: #b9aee0; }
+
+/* 별 — 두 레이어로 다른 속도로 반짝 */
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 1; }
+}
+.stars-bg, .stars-bg-2 {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
+}
+.stars-bg {
   background-image:
-    radial-gradient(circle at 10% 20%, #ffffff 0 28px, transparent 30px),
-    radial-gradient(circle at 80% 30%, #ffffff 0 36px, transparent 38px),
-    radial-gradient(circle at 30% 70%, #ffffff 0 30px, transparent 32px),
-    radial-gradient(circle at 90% 80%, #ffffff 0 24px, transparent 26px),
-    radial-gradient(circle at 55% 45%, #ffffff 0 20px, transparent 22px);
-  opacity: 0.55;
-  animation: cloudDrift 18s ease-in-out infinite alternate;
+    radial-gradient(1.5px 1.5px at 8% 14%, #fffbe6 99%, transparent 100%),
+    radial-gradient(2px 2px at 22% 32%, #fffbe6 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 35% 8%, #fffbe6 99%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 48% 22%, #fff3b0 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 62% 12%, #fffbe6 99%, transparent 100%),
+    radial-gradient(2px 2px at 73% 28%, #fffbe6 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 88% 18%, #fff3b0 99%, transparent 100%),
+    radial-gradient(2px 2px at 95% 38%, #fffbe6 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 5% 52%, #fffbe6 99%, transparent 100%),
+    radial-gradient(2px 2px at 28% 64%, #fff3b0 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 42% 78%, #fffbe6 99%, transparent 100%),
+    radial-gradient(2px 2px at 58% 56%, #fffbe6 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 71% 72%, #fff3b0 99%, transparent 100%),
+    radial-gradient(2px 2px at 85% 60%, #fffbe6 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 92% 84%, #fffbe6 99%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 16% 90%, #fff3b0 99%, transparent 100%);
+  animation: starTwinkle 3.4s ease-in-out infinite;
+}
+.stars-bg-2 {
+  background-image:
+    radial-gradient(1px 1px at 12% 6%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 30% 18%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 45% 40%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 55% 8%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 67% 46%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 80% 14%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 90% 50%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 4% 70%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 20% 80%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 38% 92%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 62% 86%, #ffffff 99%, transparent 100%),
+    radial-gradient(1px 1px at 78% 78%, #ffffff 99%, transparent 100%);
+  animation: starTwinkle 5.2s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+/* 달 — 우측 상단, 은은한 글로우 */
+@keyframes moonGlow {
+  0%, 100% { box-shadow: 0 0 40px 10px rgba(255, 243, 176, 0.45); }
+  50%      { box-shadow: 0 0 60px 18px rgba(255, 243, 176, 0.65); }
+}
+.moon-bg {
+  position: fixed;
+  top: 56px;
+  right: 56px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffbe6 0%, #fff3b0 55%, #ffd966 100%);
+  animation: moonGlow 4s ease-in-out infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+.moon-bg::before, .moon-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(213, 173, 90, 0.35);
+}
+.moon-bg::before { width: 14px; height: 14px; top: 28px; left: 30px; }
+.moon-bg::after  { width: 10px; height: 10px; top: 60px; left: 62px; box-shadow: -22px -8px 0 -2px rgba(213, 173, 90, 0.3); }
+
+@media (max-width: 640px) {
+  .moon-bg { top: 24px; right: 24px; width: 76px; height: 76px; }
 }

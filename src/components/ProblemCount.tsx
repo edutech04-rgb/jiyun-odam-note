@@ -11,7 +11,7 @@ export function ProblemCount({
 }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="font-bold text-sky-800">문제 개수:</span>
+      <span className="font-bold text-amber-200">문제 개수:</span>
       {COUNTS.map((n) => (
         <button
           key={n}
